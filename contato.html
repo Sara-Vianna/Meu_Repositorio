@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apoio Mulher - Contato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f5f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #6b21a8;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: white;
+            margin: 0;
+        }
+
+        nav {
+            background-color: #581c87;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #9d174d;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #be185d;
+        }
+
+        #mensagemSucesso {
+            display: none;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            border: 1px solid #a7f3d0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Portal Apoio Mulher</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre o Projeto</a>
+        <a href="contato.html">Pedir Ajuda / Contato</a>
+    </nav>
+
+    <div class="container">
+        <h2>Solicitação de Atendimento Discreto</h2>
+        <p>Preencha os campos abaixo para que nossa equipe voluntária entre em contato. Não salvamos essas informações
+            em nenhum banco de dados público.</p>
+
+        <form id="formContato" onsubmit="enviarMensagem(event)">
+            <div class="campo">
+                <label for="nomeMulher">Como podemos te chamar? (Pode ser um apelido):</label>
+                <input type="text" id="nomeMulher">
+            </div>
+
+            <div class="campo">
+                <label for="tipoAjuda">Tipo de Apoio Necessário:</label>
+                <select id="tipoAjuda">
+                    <option value="Orientação Jurídica">Orientação Jurídica</option>
+                    <option value="Apoio Psicológico">Apoio Psicológico</option>
+                    <option value="Informações Gerais">Informações Gerais</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="textoMensagem">Deixe sua mensagem ou forma de contato segura:</label>
+                <textarea id="textoMensagem" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Enviar Solicitação</button>
+        </form>
+
+        <div id="mensagemSucesso"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Projeto Web Comunitário - IFPA Campus Marabá Industrial</p>
+    </footer>
+
+    <script>
+        function enviarMensagem(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nomeMulher').value.trim();
+            const msg = document.getElementById('textoMensagem').value.trim();
+            const tipo = document.getElementById('tipoAjuda').value;
+            const sucessoDiv = document.getElementById('mensagemSucesso');
+
+            if (nome === "" || msg === "") {
+                alert("Por favor, preencha todos os campos antes de enviar.");
+                return;
+            }
+
+        
+            sucessoDiv.style.display = "block";
+            sucessoDiv.innerHTML = `<strong>Obrigada, ${nome}!</strong> Sua solicitação de <em>${tipo}</em> foi recebida com sucesso de forma segura e anônima.`;
+
+           
+            document.getElementById('formContato').reset();
+        }
+    </script>
+</body>
+
+</html>
